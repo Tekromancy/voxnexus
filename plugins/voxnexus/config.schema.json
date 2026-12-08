@@ -1,0 +1,87 @@
+{
+  "$id": "https://voxnexus.axonwall.com/schemas/voxnexus.config.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VoxNexus Voice & Watch Mesh config (DesiredState voxnexus)",
+  "description": "Configuration for the multi-user VoxNexus pairing portal, watchtalk-server daemon, Headscale voice mesh ACLs, and split-horizon Caddy vhosts.",
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable VoxNexus portal, multi-tenant watchtalk-server, and split-horizon Caddy routing."
+    },
+    "portalDomain": {
+      "type": "string",
+      "default": "vox.axonwall.local",
+      "description": "Hostname serving the VoxNexus web portal (restricted to Headscale/LAN by default)."
+    },
+    "watchMeshDomain": {
+      "type": "string",
+      "default": "watch.mesh.axonwall.local",
+      "description": "Internal Headscale mesh WebSocket hostname (wss://<watchMeshDomain>/ws)."
+    },
+    "watchWanDomain": {
+      "type": "string",
+      "default": "watch.axonwall.local",
+      "description": "WAN Edge hostname for standalone Watch LTE/Wi-Fi (/pair, /ws, /voices*, /voicemail*, /push/*)."
+    },
+    "headscalePublicUrl": {
+      "type": "string",
+      "default": "https://mesh.axonwall.local",
+      "description": "Public Headscale coordination URL for paired-phone onboarding."
+    },
+    "headscaleApiUrl": {
+      "type": "string",
+      "default": "http://127.0.0.1:8080"
+    },
+    "eluvixApiUrl": {
+      "type": "string",
+      "default": "https://127.0.0.1:3588"
+    },
+    "portalListenPort": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 65535,
+      "default": 3110
+    },
+    "watchtalkPort": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 65535,
+      "default": 8765
+    },
+    "defaultTier": {
+      "type": "string",
+      "enum": ["auto", "eluvix/fast-local", "eluvix/code-specialist", "eluvix/heavy-reasoning", "eluvix/frontier-verified"],
+      "default": "auto"
+    },
+    "tlsMode": {
+      "type": "string",
+      "enum": ["acme", "origin-cert"],
+      "default": "acme"
+    },
+    "tlsCertPath": {
+      "type": "string",
+      "default": "/etc/axonwall/certs/voxnexus-origin.crt"
+    },
+    "tlsKeyPath": {
+      "type": "string",
+      "default": "/etc/axonwall/certs/voxnexus-origin.key"
+    },
+    "exposePortalWanHttps": {
+      "type": "boolean",
+      "default": false,
+      "description": "Keep VoxNexus web portal mesh/LAN-only by default (fail-closed)."
+    },
+    "exposeWatchWanEdge": {
+      "type": "boolean",
+      "default": true,
+      "description": "Publish strict Watch wire paths + /pair on WAN 443 for standalone Watch LTE/Wi-Fi."
+    },
+    "requireEdgeAccessHeaders": {
+      "type": "boolean",
+      "default": true,
+      "description": "Require CF-Access-Client-Id and CF-Access-Client-Secret on WAN Watch endpoints (except /pair)."
+    }
+  }
+}
